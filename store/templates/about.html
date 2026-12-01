@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}
+About Us
+{% endblock %}
+
+{% block content %}
+<section style="background: linear-gradient(135deg, #f3ece7, #fdfcfb); padding: 50px 20px;">
+    <div style="text-align: center; margin-bottom: 50px;">
+        <h2 style="font-family: 'Playfair Display', serif; color: #6c757d; font-size: 2.5rem; margin-bottom: 10px;">About Us</h2>
+        <p style="font-family: 'Roboto', sans-serif; color: #868e96; font-size: 1.2rem; max-width: 600px; margin: 0 auto;">
+            Learn about our journey, values, and dedication to providing the finest designer perfumes.
+        </p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px;">
+        <!-- Card 1 -->
+        <div style="background: white; border-radius: 15px; padding: 20px; width: 250px; text-align: center; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);">
+            <img src="/static/assets/icon1.png" alt="Fast Delivery" style="width: 70px; margin-bottom: 20px;">
+            <h5 style="font-family: 'Playfair Display', serif; color: #6c757d; margin-bottom: 10px;">Fast Delivery</h5>
+            <p style="font-family: 'Roboto', sans-serif; color: #868e96; font-size: 0.95rem;">
+                Get your favorite perfumes delivered to your doorstep quickly and efficiently.
+            </p>
+        </div>
+        <!-- Card 2 -->
+        <div style="background: white; border-radius: 15px; padding: 20px; width: 250px; text-align: center; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);">
+            <img src="/static/assets/icon2.png" alt="Cash on Delivery" style="width: 70px; margin-bottom: 20px;">
+            <h5 style="font-family: 'Playfair Display', serif; color: #6c757d; margin-bottom: 10px;">Cash on Delivery</h5>
+            <p style="font-family: 'Roboto', sans-serif; color: #868e96; font-size: 0.95rem;">
+                Shop with ease and pay when your order is delivered to your home.
+            </p>
+        </div>
+        <!-- Card 3 -->
+        <div style="background: white; border-radius: 15px; padding: 20px; width: 250px; text-align: center; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);">
+            <img src="/static/assets/icon3.png" alt="Hot Deals" style="width: 70px; margin-bottom: 20px;">
+            <h5 style="font-family: 'Playfair Display', serif; color: #6c757d; margin-bottom: 10px;">Hot Deals</h5>
+            <p style="font-family: 'Roboto', sans-serif; color: #868e96; font-size: 0.95rem;">
+                Discover exclusive offers and unbeatable discounts on your favorite brands.
+            </p>
+        </div>
+        <!-- Card 4 -->
+        <div style="background: white; border-radius: 15px; padding: 20px; width: 250px; text-align: center; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);">
+            <img src="/static/assets/icon4.png" alt="Safe and Secure Shopping" style="width: 70px; margin-bottom: 20px;">
+            <h5 style="font-family: 'Playfair Display', serif; color: #6c757d; margin-bottom: 10px;">Safe & Secure Shopping</h5>
+            <p style="font-family: 'Roboto', sans-serif; color: #868e96; font-size: 0.95rem;">
+                Shop with confidence knowing your data and transactions are protected.
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block content %}
+<!-- Header -->
+{% load static %}
+<header class="py-5" style="background: rgb(245, 222, 220) url('{% static "assets/newimg3.jpg" %}') no-repeat center center; background-size: cover; height: 80vh; width: 100%; border-radius: 1rem;">
+    <div class="container px-2 px-lg-3 my-5 h-100 d-flex align-items-center justify-content-start">
+        <div class="text-content" style="color: #5B4742; font-family: 'Playfair Display', serif; max-width: 40%; text-align: left; background: none; padding: 2.5rem;">
+            <h1 class="display-4 fw-bolder" style="font-size: 2.8rem; color: #4A3834; line-height: 1.4;">Welcome to Your Fragrance Shop!</h1>
+            <p class="lead" style="font-size: 1.2rem; margin-top: 1rem; color: #6C5653;">
+                Unveil the essence of sophistication with our exquisite collection of premium fragrances. Discover your signature scent today!
+            </p>
+            <a href="/category_summary" style="display: inline-block; margin-top: 2rem; padding: 0.7rem 1.8rem; background: #A36463; color: #FFFFFF; text-decoration: none; font-size: 1rem; font-weight: bold; border-radius: 2rem; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+                Shop Now
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- Best-Selling Products Section -->
+<section class="py-5" style="background-color: #f7f4f0;">
+    <div class="container px-4 px-lg-5 mt-5">
+        <h2 class="text-center fw-bold" style="font-size: 2rem; color: #4A3834;">Best-Selling Products</h2><br/><br/>
+        <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+            {% for product in best_selling_products %}
+            <div class="col mb-5">
+                <div class="card h-100" style="border: none; box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);">
+                    {% if product.is_sale %}
+                    <!-- Sale badge-->
+                    <div class="badge bg-dark text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sale</div>
+                    {% endif %}
+                    <!-- Product image-->
+                    <img class="card-img-top" src="{{ product.image.url }}" alt="..." style="border-bottom: 1px solid #e0e0e0;" />
+                    <!-- Product details-->
+                    <div class="card-body p-4">
+                        <div class="text-center">
+                            <!-- Product name-->
+                            <h5 class="fw-bolder">{{ product.name }}</h5>
+                            <!-- Product price-->
+                            {% if product.is_sale %}
+                            <strike>Rs {{ product.price }}</strike>
+                            &nbsp;Rs {{ product.sale_price }}
+                            {% else %}
+                            Rs {{ product.price }}
+                            {% endif %}
+                        </div>
+
+                    </div>
+                    
+                    <!-- Product actions-->
+                    <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                        <div class="text-center">
+                            <a class="btn btn-outline-dark mt-auto" href="{% url 'product' product.id %}">View product</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- All Products Section -->
+<section class="py-5" style="background-color: #ffffff;">
+    <div class="container px-4 px-lg-5 mt-5">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2 class="text-center fw-bold" style="font-size: 2rem; color: #4A3834;">All Products</h2>
+            <a href="{% url 'category_summary' %}" style="font-size: 1rem; color: #A36463; text-decoration: none; font-weight: bold;">
+                View All Products
+                
+            </a>
+        </div>
+        <br/><br/>
+        <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+            {% for product in products %}
+            <div class="col mb-5">
+                <div class="card h-100" style="border: none; box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);">
+                    {% if product.is_sale %}
+                    <!-- Sale badge-->
+                    <div class="badge bg-dark text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sale</div>
+                    {% endif %}
+                    <!-- Product image-->
+                    <img class="card-img-top" src="{{ product.image.url }}" alt="..." style="border-bottom: 1px solid #e0e0e0;" />
+                    <!-- Product details-->
+                    <div class="card-body p-4">
+                        <div class="text-center">
+                            <!-- Product name-->
+                            <h5 class="fw-bolder">{{ product.name }}</h5>
+                            <!-- Product price-->
+                            {% if product.is_sale %}
+                            <strike>Rs {{ product.price }}</strike>
+                            &nbsp;Rs {{ product.sale_price }}
+                            {% else %}
+                            Rs {{ product.price }}
+                            {% endif %}
+                        </div>
+                    </div>
+                    <!-- Product actions-->
+                    <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                        <div class="text-center">
+                            <a class="btn btn-outline-dark mt-auto" href="{% url 'product' product.id %}">View product</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

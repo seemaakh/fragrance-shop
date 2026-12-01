@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<header class="bg-light py-4" style="background: linear-gradient(135deg, #fdfcfb, #f3ece7);">
+    <div class="container px-4 px-lg-5 my-4">
+        <div class="text-center text-dark">
+            <h1 class="fw-bold" style="font-family: 'Playfair Display', serif; color: #6c757d; font-size: 3rem;">Update Profile</h1>
+        </div>
+    </div>
+  </header>
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <br/><br/>
+
+            <!-- Update Profile Form -->
+            <form method="POST" action="{% url 'update_user' %}">
+                {% csrf_token %}
+                {{ user_form.as_p }}
+                <button type="submit" class="w-100" style="background-color: #007BFF; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+                    Save Changes
+                </button>
+            </form>
+            
+            <br/>
+
+            <!-- Change Password Link -->
+            <div class="text-center">
+                <a href="{% url 'update_password' %}" class="btn btn-outline-secondary mt-3">
+                    Change Password
+                </a>
+            </div>
+
+            <br/><br/>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

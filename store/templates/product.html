@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container">
+<br/>
+
+<div class="card mb-3 shadow-lg border-0 rounded-4">
+  <div class="row g-0">
+    <div class="col-md-4">
+      <img src="{{ product.image.url }}" class="img-fluid rounded-start" alt="..." style="height: 100%; object-fit: cover;">
+    </div>
+    <div class="col-md-8">
+      <div class="card-body">
+        <center>
+        <h5 class="card-title fw-bold mb-3">{{ product.name }}</h5>
+        <br/>
+        <p class="card-text text-muted mb-4" style="line-height: 1.8;">{{ product.description }}</p>
+        
+        {% if product.is_sale %}
+        <span class="badge py-2 px-3 mb-3" style="background: linear-gradient(45deg, #FFB6C1, #FF69B4); color: white; font-size: 1rem; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);">
+          Sale!
+        </span>
+        <div class="mb-2">
+          <strike class="text-muted">${{ product.price }}</strike>
+          <span class="text-danger fs-4 fw-bold">Rs. {{ product.sale_price }}</span>
+        </div>
+        {% else %}
+        <span class="text-primary fs-4 fw-bold">Rs. {{ product.price }}</span>
+        {% endif %}
+            <br/><br/>
+<div class="row justify-content-center align-items-center mb-4">
+    <label for="qty-cart" class="col-md-2 col-form-label">Quantity:</label>
+    <div class="col-md-2">
+      <select class="form-select form-select-sm" id="qty-cart">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+    </div>
+</div>
+<br/><br/>
+        <a href="{% url 'home'%}" class="btn btn-outline-secondary me-2">Home</a>
+        <button type="button" value="{{ product.id }}" class="btn" id="add-cart" 
+          style="background: linear-gradient(45deg, #FF91A4, #FF5F85); color: white; font-size: 1rem; font-weight: bold; border: none; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);">
+          Add To Cart
+        </button>
+
+    </center>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+        
+
+<br/><br/><br/>
+
+<script>
+// Check if button pressed
+$(document).on('click', '#add-cart', function(e){
+    e.preventDefault();
+    $.ajax({
+        type: 'POST',
+        url: '{% url 'cart_add' %}',
+        data: {
+    product_id: $('#add-cart').val(),
+    product_qty: $('#qty-cart option:selected').text(),
+    csrfmiddlewaretoken: '{{ csrf_token }}',
+    action: 'post'
+        },
+
+        success: function(json){
+            //console.log(json)
+            document.getElementById("cart_quantity").textContent = json.qty
+            location.reload();
+        },
+
+        error: function(xhr, errmsg, err){
+
+        }
+
+
+    });
+
+
+
+})
+
+</script>
+
+{% endblock %}

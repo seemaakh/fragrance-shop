@@ -1,0 +1,77 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container px-4 px-lg-5">
+        <!-- Logo -->
+        <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
+            <img src="{% static 'assets/logo2.png' %}" alt="Logo" style="height: 60px; max-width: auto;">
+        </a>
+        
+        <!-- Navbar toggler -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <!-- Navbar content -->
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                <!-- Home and Browse -->
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="{% url 'home' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="{% url 'search' %}">Browse</a></li>
+                
+                <!-- About -->
+                <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+
+                <!-- Categories -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" id="navbarDropdown" href="" role="button" data-bs-toggle="dropdown" aria-expanded="false">Categories</a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="{% url 'category_summary' %}">All Products</a></li>
+                        <li><hr class="dropdown-divider" /></li>
+                        <li><a class="dropdown-item" href="{% url 'category' 'Men' %}">Men</a></li>
+                        <li><a class="dropdown-item" href="{% url 'category' 'Women' %}">Women</a></li>
+                        <li><a class="dropdown-item" href="{% url 'category' 'Unisex' %}">Unisex</a></li>
+                    </ul>
+                </li>
+                
+                {% if user.is_authenticated %}
+                    <!-- User Profile Link (Visible only for authenticated users) -->
+                    <li class="nav-item"><a class="nav-link" href="{% url 'update_user' %}">Profile</a></li>
+
+                    <!-- Feature visible only for regular users (not admins) -->
+                    {% if not user.is_superuser %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'quiz' %}">Take a Quiz?</a></li>
+                    {% endif %}
+                    
+                    <!-- Orders (Admin Only) -->
+                    {% if user.is_superuser %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Orders</a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="{% url 'shipped_dash' %}">Delivered Orders</a></li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li><a class="dropdown-item" href="{% url 'not_shipped_dash' %}">Not Delivered Orders</a></li>
+                        </ul>
+                    </li>
+                    {% endif %}
+                
+                {% endif %}
+                
+                <!-- Login/Logout -->
+                {% if user.is_authenticated %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">Logout</a></li>
+                {% else %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'register' %}">Register</a></li>
+                {% endif %}
+            </ul>
+
+            <!-- Cart -->
+            <form class="d-flex">
+                <a href="{% url 'cart_summary' %}" class="btn btn-outline-dark">
+                    <i class="bi-cart-fill me-1"></i>Cart
+                    <span class="badge bg-dark text-white ms-1 rounded-pill" id="cart_quantity">{{ cart|length }}</span>
+                </a>
+            </form>
+        </div>
+    </div>
+</nav>
